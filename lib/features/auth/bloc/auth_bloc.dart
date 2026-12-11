@@ -50,8 +50,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepository _repository;
 
   Future<void> _onAppStarted(AppStarted event, Emitter<AuthState> emit) async {
-    // Keep the splash visible long enough to be seen.
-    await Future<void>.delayed(const Duration(milliseconds: 1500));
     final merchant = await _repository.restoreSession();
     emit(
       merchant != null ? AuthAuthenticated(merchant) : AuthUnauthenticated(),
