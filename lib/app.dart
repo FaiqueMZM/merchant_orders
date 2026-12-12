@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/network/api_client.dart';
+import 'core/notifications/notification_service.dart';
+import 'core/notifications/push_listener.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/bloc/auth_bloc.dart';
 import 'features/auth/data/auth_repository.dart';
@@ -19,7 +21,12 @@ import 'features/orders/data/orders_repository.dart';
 import 'features/orders/presentation/order_list_page.dart';
 import 'features/orders/presentation/orders_page.dart';
 
+/// Lets the push banner float above whichever screen is showing.
+final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
+
+/// App-wide routes. Navigation is triggered from BlocListeners in the pages.
 final GoRouter _router = GoRouter(
+  navigatorKey: _navigatorKey,
   initialLocation: '/',
   routes: [
     GoRoute(path: '/', builder: (_, _) => const SplashPage()),
@@ -33,6 +40,7 @@ final GoRouter _router = GoRouter(
       path: '/orders',
       builder: (_, _) => const OrdersPage(),
       routes: [
+        // /orders/all, /orders/confirmed, /orders/delivered, ...
         GoRoute(
           path: ':status',
           builder: (_, state) =>
@@ -50,6 +58,7 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
+        // One shared Dio so every repository uses the same settings.
         RepositoryProvider<Dio>(create: (_) => ApiClient.create()),
         RepositoryProvider<AuthRepository>(
           create: (c) => AuthRepository(dio: c.read<Dio>()),
@@ -62,6 +71,9 @@ class App extends StatelessWidget {
         ),
         RepositoryProvider<OrdersRepository>(
           create: (_) => FirestoreOrdersRepository(),
+        ),
+        RepositoryProvider<NotificationService>(
+          create: (_) => NotificationService(),
         ),
       ],
       child: MultiBlocProvider(
@@ -78,15 +90,34 @@ class App extends StatelessWidget {
                 OrdersBloc(c.read<OrdersRepository>())..add(OrdersStarted()),
           ),
         ],
-        child: BlocListener<AuthBloc, AuthState>(
-          listenWhen: (previous, current) =>
-              previous is AuthAuthenticated && current is AuthUnauthenticated,
-          listener: (_, _) => _router.go('/login'),
-          child: MaterialApp.router(
-            title: 'Merchant Orders',
-            debugShowCheckedModeBanner: false,
-            theme: AppTheme.light,
-            routerConfig: _router,
+        child: MultiBlocListener(
+          listeners: [
+            // Logging out from ANY screen: stop push and return to login.
+            BlocListener<AuthBloc, AuthState>(
+              listenWhen: (previous, current) =>
+                  previous is AuthAuthenticated &&
+                  current is AuthUnauthenticated,
+              listener: (context, _) {
+                context.read<NotificationService>().disable();
+                _router.go('/login');
+              },
+            ),
+            // Logged in (fresh login or remembered session): start push.
+            BlocListener<AuthBloc, AuthState>(
+              listenWhen: (_, current) => current is AuthAuthenticated,
+              listener: (context, _) =>
+                  context.read<NotificationService>().enable(),
+            ),
+          ],
+          child: PushListener(
+            navigatorKey: _navigatorKey,
+            onView: () => _router.go('/orders/all'),
+            child: MaterialApp.router(
+              title: 'Merchant Orders',
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.light,
+              routerConfig: _router,
+            ),
           ),
         ),
       ),
