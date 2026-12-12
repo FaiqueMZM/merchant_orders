@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Colours taken from the Figma style sheet.
 class AppColors {
   AppColors._();
 
@@ -13,7 +12,6 @@ class AppColors {
   static const Color hint = Color(0xFFB5B0B2);
   static const Color link = Color(0xFF6C8EEF);
 
-  /// Dark blue (bottom-left) to light blue (top-right), as on the buttons.
   static const LinearGradient primaryGradient = LinearGradient(
     begin: Alignment.bottomLeft,
     end: Alignment.topRight,

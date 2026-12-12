@@ -4,13 +4,11 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../../../core/network/api_client.dart';
 import 'merchant.dart';
 
-/// Thrown with a message that is safe to show to the user.
 class AuthException implements Exception {
   AuthException(this.message);
   final String message;
 }
 
-/// Talks to the backend and stores the session on the device.
 class AuthRepository {
   AuthRepository({required this._dio, FlutterSecureStorage? storage})
     : _storage = storage ?? const FlutterSecureStorage();
@@ -22,7 +20,6 @@ class AuthRepository {
   static const _nameKey = 'merchant_name';
   static const _emailKey = 'merchant_email';
 
-  /// Token for the current run of the app (kept even if "Remember me" is off).
   String? token;
 
   Future<Merchant> login({
@@ -47,7 +44,6 @@ class AuthRepository {
       );
       token = data['token'] as String;
 
-      // Only persist the session if the user asked us to remember them.
       if (rememberMe) {
         await _storage.write(key: _tokenKey, value: token);
         await _storage.write(key: _nameKey, value: merchant.name);
@@ -63,7 +59,6 @@ class AuthRepository {
     }
   }
 
-  /// Returns the saved merchant, or null if nobody is remembered.
   Future<Merchant?> restoreSession() async {
     try {
       final saved = await _storage.read(key: _tokenKey);
@@ -73,7 +68,7 @@ class AuthRepository {
       token = saved;
       return Merchant(name: name, email: email);
     } catch (_) {
-      return null; // Corrupt/unreadable storage: just ask for login again.
+      return null;
     }
   }
 
@@ -84,7 +79,6 @@ class AuthRepository {
     await _storage.delete(key: _emailKey);
   }
 
-  /// TEMPORARY stand-in for the mock server. Remove with useFakeBackend.
   Future<Map<String, dynamic>> _fakeLogin(String email, String password) async {
     await Future<void>.delayed(const Duration(seconds: 1));
     if (email == 'demo@merchant.lk' && password == 'password123') {

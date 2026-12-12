@@ -12,7 +12,6 @@ class AppLogo extends StatelessWidget {
     this.assetPath = 'assets/images/logo.png',
   });
 
-  /// Height of the logo. The width follows the image's aspect ratio.
   final double size;
   final String assetPath;
 

@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../data/auth_repository.dart';
 import '../data/merchant.dart';
 
-// ---- Events: things that happen ----
+// Events
 sealed class AuthEvent {}
 
 class AppStarted extends AuthEvent {}
@@ -21,9 +21,7 @@ class LoginSubmitted extends AuthEvent {
 
 class LogoutRequested extends AuthEvent {}
 
-// ---- States: what the UI shows ----
-// Deliberately no == override, so two identical errors in a row still
-// produce a new state and show the snackbar again.
+// States
 sealed class AuthState {}
 
 class AuthInitial extends AuthState {}

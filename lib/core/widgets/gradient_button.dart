@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 
-/// Full-width button with the brand gradient and a loading state.
 class GradientButton extends StatelessWidget {
   const GradientButton({
     super.key,

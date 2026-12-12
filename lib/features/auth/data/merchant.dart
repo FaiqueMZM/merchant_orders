@@ -1,4 +1,3 @@
-/// The logged-in merchant account.
 class Merchant {
   const Merchant({required this.name, required this.email});
 

@@ -18,7 +18,7 @@ class _LoginPageState extends State<LoginPage> {
   final _formKey = GlobalKey<FormState>();
   final _emailCtrl = TextEditingController();
   final _passCtrl = TextEditingController();
-  bool _rememberMe = true; // checked by default, as in the design
+  bool _rememberMe = true; // checked by default
   bool _obscure = true;
 
   @override
@@ -174,8 +174,6 @@ class _LoginPageState extends State<LoginPage> {
   }
 }
 
-/// UI for the "Forgot password?" design. The reset call itself is not wired
-/// to a backend yet.
 class _ForgotPasswordSheet extends StatefulWidget {
   const _ForgotPasswordSheet();
 
@@ -209,7 +207,6 @@ class _ForgotPasswordSheetState extends State<_ForgotPasswordSheet> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      // Lift the sheet above the keyboard.
       padding: EdgeInsets.fromLTRB(
         28,
         28,
