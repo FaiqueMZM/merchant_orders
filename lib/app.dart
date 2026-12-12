@@ -16,15 +16,14 @@ import 'features/dashboard/data/dashboard_repository.dart';
 import 'features/dashboard/presentation/dashboard_page.dart';
 import 'features/dashboard/presentation/status_statistics_page.dart';
 import 'features/orders/bloc/orders_bloc.dart';
+import 'features/orders/data/export_store.dart';
 import 'features/orders/data/firestore_orders_repository.dart';
 import 'features/orders/data/orders_repository.dart';
 import 'features/orders/presentation/order_list_page.dart';
 import 'features/orders/presentation/orders_page.dart';
 
-/// Lets the push banner float above whichever screen is showing.
 final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
 
-/// App-wide routes. Navigation is triggered from BlocListeners in the pages.
 final GoRouter _router = GoRouter(
   navigatorKey: _navigatorKey,
   initialLocation: '/',
@@ -40,7 +39,6 @@ final GoRouter _router = GoRouter(
       path: '/orders',
       builder: (_, _) => const OrdersPage(),
       routes: [
-        // /orders/all, /orders/confirmed, /orders/delivered, ...
         GoRoute(
           path: ':status',
           builder: (_, state) =>
@@ -58,7 +56,6 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
-        // One shared Dio so every repository uses the same settings.
         RepositoryProvider<Dio>(create: (_) => ApiClient.create()),
         RepositoryProvider<AuthRepository>(
           create: (c) => AuthRepository(dio: c.read<Dio>()),
@@ -72,6 +69,7 @@ class App extends StatelessWidget {
         RepositoryProvider<OrdersRepository>(
           create: (_) => FirestoreOrdersRepository(),
         ),
+        RepositoryProvider<ExportStore>(create: (_) => FirestoreExportStore()),
         RepositoryProvider<NotificationService>(
           create: (_) => NotificationService(),
         ),
@@ -102,7 +100,6 @@ class App extends StatelessWidget {
                 _router.go('/login');
               },
             ),
-            // Logged in (fresh login or remembered session): start push.
             BlocListener<AuthBloc, AuthState>(
               listenWhen: (_, current) => current is AuthAuthenticated,
               listener: (context, _) =>
