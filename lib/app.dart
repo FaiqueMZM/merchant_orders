@@ -13,6 +13,11 @@ import 'features/dashboard/bloc/dashboard_bloc.dart';
 import 'features/dashboard/data/dashboard_repository.dart';
 import 'features/dashboard/presentation/dashboard_page.dart';
 import 'features/dashboard/presentation/status_statistics_page.dart';
+import 'features/orders/bloc/orders_bloc.dart';
+import 'features/orders/data/fake_orders_repository.dart';
+import 'features/orders/data/orders_repository.dart';
+import 'features/orders/presentation/order_list_page.dart';
+import 'features/orders/presentation/orders_page.dart';
 
 final GoRouter _router = GoRouter(
   initialLocation: '/',
@@ -23,6 +28,17 @@ final GoRouter _router = GoRouter(
     GoRoute(
       path: '/status-statistics',
       builder: (_, _) => const StatusStatisticsPage(),
+    ),
+    GoRoute(
+      path: '/orders',
+      builder: (_, _) => const OrdersPage(),
+      routes: [
+        GoRoute(
+          path: ':status',
+          builder: (_, state) =>
+              OrderListPage(statusKey: state.pathParameters['status']!),
+        ),
+      ],
     ),
   ],
 );
@@ -44,6 +60,9 @@ class App extends StatelessWidget {
             tokenProvider: () => c.read<AuthRepository>().token,
           ),
         ),
+        RepositoryProvider<OrdersRepository>(
+          create: (_) => FakeOrdersRepository(),
+        ),
       ],
       child: MultiBlocProvider(
         providers: [
@@ -54,12 +73,21 @@ class App extends StatelessWidget {
           BlocProvider<DashboardBloc>(
             create: (c) => DashboardBloc(c.read<DashboardRepository>()),
           ),
+          BlocProvider<OrdersBloc>(
+            create: (c) =>
+                OrdersBloc(c.read<OrdersRepository>())..add(OrdersStarted()),
+          ),
         ],
-        child: MaterialApp.router(
-          title: 'Merchant Orders',
-          debugShowCheckedModeBanner: false,
-          theme: AppTheme.light,
-          routerConfig: _router,
+        child: BlocListener<AuthBloc, AuthState>(
+          listenWhen: (previous, current) =>
+              previous is AuthAuthenticated && current is AuthUnauthenticated,
+          listener: (_, _) => _router.go('/login'),
+          child: MaterialApp.router(
+            title: 'Merchant Orders',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.light,
+            routerConfig: _router,
+          ),
         ),
       ),
     );

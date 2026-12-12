@@ -10,3 +10,11 @@ String formatMoney(num value) => value.toStringAsFixed(2);
 
 String formatPercent(num value) =>
     '${value % 1 == 0 ? value.toInt() : value.toStringAsFixed(1)}%';
+
+String formatAmount(num value) =>
+    value % 1 == 0 ? value.toInt().toString() : value.toStringAsFixed(2);
+
+String _two(int n) => n.toString().padLeft(2, '0');
+
+String formatDateTime(DateTime d) =>
+    '${_two(d.day)}/${_two(d.month)}/${d.year} ${_two(d.hour)}:${_two(d.minute)}';

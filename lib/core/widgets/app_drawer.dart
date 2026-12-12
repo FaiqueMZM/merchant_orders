@@ -77,9 +77,7 @@ class AppDrawer extends StatelessWidget {
             title: const Text('My Orders'),
             onTap: () {
               Navigator.of(context).pop();
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Orders screen is coming next')),
-              );
+              context.go('/orders');
             },
           ),
           const Spacer(),
