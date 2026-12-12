@@ -14,7 +14,7 @@ import 'features/dashboard/data/dashboard_repository.dart';
 import 'features/dashboard/presentation/dashboard_page.dart';
 import 'features/dashboard/presentation/status_statistics_page.dart';
 import 'features/orders/bloc/orders_bloc.dart';
-import 'features/orders/data/fake_orders_repository.dart';
+import 'features/orders/data/firestore_orders_repository.dart';
 import 'features/orders/data/orders_repository.dart';
 import 'features/orders/presentation/order_list_page.dart';
 import 'features/orders/presentation/orders_page.dart';
@@ -61,7 +61,7 @@ class App extends StatelessWidget {
           ),
         ),
         RepositoryProvider<OrdersRepository>(
-          create: (_) => FakeOrdersRepository(),
+          create: (_) => FirestoreOrdersRepository(),
         ),
       ],
       child: MultiBlocProvider(

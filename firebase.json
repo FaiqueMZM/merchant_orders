@@ -1,0 +1,21 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "merchant-orders-ba33c",
+          "appId": "1:813442745054:android:11af2be1d17ef18d9e384f",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "merchant-orders-ba33c",
+          "configurations": {
+            "android": "1:813442745054:android:11af2be1d17ef18d9e384f"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "813442745054",
+    "project_id": "merchant-orders-ba33c",
+    "storage_bucket": "merchant-orders-ba33c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:813442745054:android:11af2be1d17ef18d9e384f",
+        "android_client_info": {
+          "package_name": "com.faique.merchant_orders"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCoMgkpcS_so1wn1swtx20s71obWx_AmXw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
