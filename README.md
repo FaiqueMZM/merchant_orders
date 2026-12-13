@@ -30,38 +30,32 @@ Built for the Parallax Technologies Mobile App Developer selection test. Design 
   </tr>
 </table>
 
-## What is covered and what is not
+## Requirements: covered and not covered
 
 ### Covered
 
-| Requirement                                     | How it works                                                                                                                                                                                                 |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Loading page with logo                          | Splash screen plays the animated logo for one full loop, while the app checks for a saved session.                                                                                                           |
-| Login (email and password)                      | Calls the Postman mock server. "Remember me" keeps the session in secure storage.                                                                                                                            |
-| Dashboard: order, finance and status statistics | Loaded from the mock server, with pull-to-refresh, error and retry states. Status Statistics has expandable tiles and "see more".                                                                            |
-| Orders by status                                | A card per status with live counts, and a list for each status. Counts and lists update live from Firestore.                                                                                                 |
-| Download orders as Excel                        | Builds an `.xlsx` of the orders in the current list, stores a copy in Firestore (`exports` collection), and opens the share sheet to save or send it.                                                        |
-| View and add remarks                            | The "General Remark" tab shows remarks and has a box to add one. Remarks are saved in Firestore.                                                                                                             |
-| Order details                                   | Popup with order, merchant and customer details, plus Order History, Invoice History and Remarks tabs.                                                                                                       |
-| Order location tracking                         | Map with pickup and destination markers, the road route, and a rider marker placed along the route according to the order's status. It moves when the status changes.                                        |
-| Push notifications on status change             | A small Node API (called from Postman) updates the order and sends a Firebase Cloud Messaging push. The app shows a styled banner when open, and Android shows a system notification when in the background. |
-| Design pattern and state management             | Feature-first folders with BLoC / Cubit, and a clear split between UI, state and data.                                                                                                                       |
-| Error handling                                  | Friendly messages for no connection, timeouts, bad credentials and server errors; retry buttons; the app never crashes on a failed push or Excel upload.                                                     |
-| Unit tests                                      | Auth, dashboard and orders BLoCs, the Excel builder, formatters and route maths.                                                                                                                             |
+| Requirement                                                                    | How it is done                                                                                                                     |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Login screen:** loading page with the merchant logo                          | Splash screen plays the animated logo for one full loop while the app checks for a saved session.                                  |
+| **Login screen:** log in with email and password                               | Calls the Postman mock server. "Remember me" keeps the session in secure storage.                                                  |
+| **Dashboard:** order statistics, finance statistics, status statistics widgets | Loaded from the mock server, with pull-to-refresh and error/retry states. Status Statistics has expandable tiles.                  |
+| **Orders:** view orders separately by status                                   | A card per status with live counts, and an order list for each status.                                                             |
+| **Orders:** download orders as Excel                                           | Builds an `.xlsx` of the orders in the current list, stores a copy in Firestore (`exports` collection), and opens the share sheet. |
+| **Orders:** view and add remarks                                               | The "General Remark" tab lists remarks and has a box to add one, saved in Firestore.                                               |
+| **Order location tracking**                                                    | Map with pickup and destination markers, the road route, and a rider marker placed along the route.                                |
+| **Push notifications** when an order moves to a new status                     | A Node API, called from Postman, updates the order's status and sends a Firebase Cloud Messaging push.                             |
+| **API to update order status** (Postman)                                       | `PATCH /orders/:code/status`, included in the Postman collection.                                                                  |
+| **Flutter**, **Postman Mock Server**, **Figma design**                         | Flutter app; mock server for login and dashboard; screens follow the Figma file.                                                   |
+| **Documentation and submission**                                               | This README: setup, mock server configuration, approach and challenges.                                                            |
+| **Code quality:** design pattern, state management                             | Feature-first structure with BLoC / Cubit; business logic is separate from the UI.                                                 |
+| **Code quality:** error handling, comments, unit tests                         | User-friendly error messages and retry; commented code; unit tests for the main logic.                                             |
 
-### Not covered, or simplified
+### Not covered or simplified
 
-- **iOS push notifications** are not set up (they need a paid Apple developer account). The app was built and tested on **Android**.
-- **The bell icon** only shows a "No new notifications" message. There is no notification list yet.
-- **Tapping a system notification** (app in the background) opens the app but does not open the order.
-- **Forgot password** has the UI from the design, but is not connected to a backend.
-- **Rider position is estimated** from the order status. It is not live GPS.
-- **Remark tags** are displayed ("No Specified Tags") but cannot be added.
-- **Dashboard numbers come from the mock server** and are not calculated from the orders in Firestore, so they don't match the order counts.
-- **Icons:** the Figma illustrated icons were replaced with Material icons.
-- **Push targeting:** every logged-in device subscribes to one topic (`orders`). A real system would target per merchant.
-- **Security:** the Firestore rules are open for the demo, and login is a mock.
-- No widget or integration tests, and no pagination on the order list.
+- **Order location tracking** shows the route, but the rider's position is worked out from the order's status. There is no live location feed to read it from.
+- **Login** is checked against the mock server, which accepts any credentials.
+- **Push notifications** were built and tested on Android only.
+- **Figma icons:** the illustrated icons from the design were replaced with Material icons.
 
 ## Tech stack
 
