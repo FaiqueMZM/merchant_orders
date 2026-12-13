@@ -1,0 +1,156 @@
+{
+  "info": {
+    "name": "Merchant Orders API",
+    "description": "Mock backend (login, dashboard) plus the local order status API used to trigger push notifications.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "mockUrl", "value": "" },
+    { "key": "apiBase", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "Mock server",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@merchant.lk\",\n  \"password\": \"password123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{mockUrl}}/auth/login",
+              "host": ["{{mockUrl}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"demo@merchant.lk\",\n  \"password\": \"password123\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{mockUrl}}/auth/login",
+                  "host": ["{{mockUrl}}"],
+                  "path": ["auth", "login"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                { "key": "Content-Type", "value": "application/json" }
+              ],
+              "cookie": [],
+              "body": "{\"token\":\"mock-jwt-token-123\",\"merchant\":{\"name\":\"Iphone Store\",\"email\":\"demo@merchant.lk\"}}"
+            },
+            {
+              "name": "401 Invalid credentials",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"demo@merchant.lk\",\n  \"password\": \"password123\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{mockUrl}}/auth/login",
+                  "host": ["{{mockUrl}}"],
+                  "path": ["auth", "login"]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                { "key": "Content-Type", "value": "application/json" }
+              ],
+              "cookie": [],
+              "body": "{\"message\":\"Invalid email or password\"}"
+            }
+          ]
+        },
+        {
+          "name": "Dashboard summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer mock-jwt-token-123" }
+            ],
+            "url": {
+              "raw": "{{mockUrl}}/dashboard/summary",
+              "host": ["{{mockUrl}}"],
+              "path": ["dashboard", "summary"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer mock-jwt-token-123"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mockUrl}}/dashboard/summary",
+                  "host": ["{{mockUrl}}"],
+                  "path": ["dashboard", "summary"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                { "key": "Content-Type", "value": "application/json" }
+              ],
+              "cookie": [],
+              "body": "{\"orders\":{\"count\":3100,\"totalDeliveryCharge\":4800},\"finance\":{\"invoiceValue\":234100,\"pendingInvoice\":122300,\"paidInvoiceValue\":678700,\"approvedInvoice\":101100},\"statuses\":[{\"key\":\"pickup_rider_assigned\",\"label\":\"Pickup Rider Assigned\",\"orders\":76,\"deliveryCharge\":50371.5,\"ratio\":67},{\"key\":\"picked_up\",\"label\":\"Picked Up\",\"orders\":412,\"deliveryCharge\":128450.0,\"ratio\":54},{\"key\":\"confirmed\",\"label\":\"Confirmed\",\"orders\":1240,\"deliveryCharge\":310900.75,\"ratio\":82},{\"key\":\"cancelled\",\"label\":\"Cancelled\",\"orders\":95,\"deliveryCharge\":22100.0,\"ratio\":9},{\"key\":\"delivered\",\"label\":\"Delivered\",\"orders\":980,\"deliveryCharge\":254300.25,\"ratio\":91},{\"key\":\"partially_delivered\",\"label\":\"Partially Delivered\",\"orders\":64,\"deliveryCharge\":16800.0,\"ratio\":38},{\"key\":\"rescheduled\",\"label\":\"Rescheduled\",\"orders\":130,\"deliveryCharge\":31200.5,\"ratio\":21},{\"key\":\"failed_to_deliver\",\"label\":\"Failed To Deliver\",\"orders\":58,\"deliveryCharge\":14950.0,\"ratio\":12},{\"key\":\"draft\",\"label\":\"Draft\",\"orders\":3100,\"deliveryCharge\":0,\"ratio\":100}]}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Local order status API",
+      "item": [
+        {
+          "name": "Update order status (sends push)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"delivered\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{apiBase}}/orders/CFC0060302/status",
+              "host": ["{{apiBase}}"],
+              "path": ["orders", "CFC0060302", "status"]
+            },
+            "description": "Needs the Node API running (npm start in backend/). Allowed statuses: draft, confirmed, pickup_rider_assigned, picked_up, delivered, partially_delivered, rescheduled, failed_to_deliver, cancelled."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

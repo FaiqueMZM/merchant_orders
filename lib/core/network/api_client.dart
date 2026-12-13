@@ -3,9 +3,10 @@ import 'package:dio/dio.dart';
 class ApiConfig {
   ApiConfig._();
 
-  static const bool useFakeBackend = true;
-
-  static const String baseUrl = 'https://REPLACE-ME.mock.pstmn.io';
+  static const String baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'https://1462b740-15d4-47dd-a886-634870393296.mock.pstmn.io',
+  );
 }
 
 class ApiClient {

@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-import '../../../core/network/api_client.dart';
+import '../../../core/network/network_error.dart';
 import 'merchant.dart';
 
 class AuthException implements Exception {
@@ -27,36 +27,25 @@ class AuthRepository {
     required String password,
     required bool rememberMe,
   }) async {
+    final Merchant merchant;
+    final String newToken;
     try {
-      final Map<String, dynamic> data;
-      if (ApiConfig.useFakeBackend) {
-        data = await _fakeLogin(email, password);
-      } else {
-        final res = await _dio.post(
-          '/auth/login',
-          data: {'email': email, 'password': password},
-        );
-        data = res.data as Map<String, dynamic>;
-      }
-
-      final merchant = Merchant.fromJson(
-        data['merchant'] as Map<String, dynamic>,
+      final res = await _dio.post(
+        '/auth/login',
+        data: {'email': email, 'password': password},
       );
-      token = data['token'] as String;
-
-      if (rememberMe) {
-        await _storage.write(key: _tokenKey, value: token);
-        await _storage.write(key: _nameKey, value: merchant.name);
-        await _storage.write(key: _emailKey, value: merchant.email);
-      }
-      return merchant;
+      final data = res.data as Map<String, dynamic>;
+      merchant = Merchant.fromJson(data['merchant'] as Map<String, dynamic>);
+      newToken = data['token'] as String;
     } on DioException catch (e) {
-      throw AuthException(_messageFor(e));
-    } on AuthException {
-      rethrow;
+      throw AuthException(_loginMessage(e));
     } catch (_) {
-      throw AuthException('Something went wrong. Please try again.');
+      throw AuthException('Unexpected response from the server.');
     }
+
+    token = newToken;
+    if (rememberMe) await _saveSession(newToken, merchant);
+    return merchant;
   }
 
   Future<Merchant?> restoreSession() async {
@@ -74,36 +63,27 @@ class AuthRepository {
 
   Future<void> logout() async {
     token = null;
-    await _storage.delete(key: _tokenKey);
-    await _storage.delete(key: _nameKey);
-    await _storage.delete(key: _emailKey);
+    try {
+      await _storage.delete(key: _tokenKey);
+      await _storage.delete(key: _nameKey);
+      await _storage.delete(key: _emailKey);
+    } catch (_) {}
   }
 
-  Future<Map<String, dynamic>> _fakeLogin(String email, String password) async {
-    await Future<void>.delayed(const Duration(seconds: 1));
-    if (email == 'demo@merchant.lk' && password == 'password123') {
-      return {
-        'token': 'fake-token',
-        'merchant': {'name': 'Iphone Store', 'email': email},
-      };
-    }
-    throw AuthException('Invalid email or password.');
+  Future<void> _saveSession(String token, Merchant merchant) async {
+    try {
+      await _storage.write(key: _tokenKey, value: token);
+      await _storage.write(key: _nameKey, value: merchant.name);
+      await _storage.write(key: _emailKey, value: merchant.email);
+    } catch (_) {}
   }
 
-  String _messageFor(DioException e) {
-    switch (e.type) {
-      case DioExceptionType.connectionTimeout:
-      case DioExceptionType.sendTimeout:
-      case DioExceptionType.receiveTimeout:
-        return 'The request timed out. Please try again.';
-      case DioExceptionType.connectionError:
-        return 'No internet connection.';
-      case DioExceptionType.badResponse:
-        final code = e.response?.statusCode;
-        if (code == 401 || code == 403) return 'Invalid email or password.';
-        return 'Server error ($code). Please try again later.';
-      default:
-        return 'Something went wrong. Please try again.';
+  String _loginMessage(DioException e) {
+    final code = e.response?.statusCode;
+    if (e.type == DioExceptionType.badResponse &&
+        (code == 400 || code == 401 || code == 403)) {
+      return 'Invalid email or password.';
     }
+    return messageForDioError(e);
   }
 }
