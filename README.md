@@ -4,21 +4,31 @@ A Flutter app for merchants to follow the shipping progress of their customer or
 
 Built for the Parallax Technologies Mobile App Developer selection test. Design reference: [Figma file](https://www.figma.com/design/geBwdFeOod9Z4zbS22Aqcf/Assignment-for-App-Candidate?node-id=0%3A1&t=wgN1m4Qj1rNI65tR-1).
 
-<!-- Screenshots -->
+## Screenshots
 
-![Splash Screen](assets/screenshots/splash.png)
-![login screen](assets/screenshots/login.png)
-![forget password](assets/screenshots/forgotPassword.png)
-![sideMenu](assets/screenshots/sideMenu.png)
-![dashboard screen](assets/screenshots/dashboard.png)
-![status statistics screen](assets/screenshots/statusStatisticks.png)
-![orders screen](assets/screenshots/orders.png)
-![all orders screen](assets/screenshots/allOrders.png)
-![order details](assets/screenshots/orderDetails.png)
-![order history](assets/screenshots/orderHistory.png)
-![invoice history](assets/screenshots/invoiceHistory.png)
-![remarks](assets/screenshots/remarks.png)
-![track order](assets/screenshots/trackOrder.png)
+<table>
+  <tr>
+    <td align="center"><img src="assets/screenshots/splash.png" width="180" alt="Splash screen"><br><sub>Splash</sub></td>
+    <td align="center"><img src="assets/screenshots/login.png" width="180" alt="Login screen"><br><sub>Login</sub></td>
+    <td align="center"><img src="assets/screenshots/forgotPassword.png" width="180" alt="Forgot password"><br><sub>Forgot password</sub></td>
+    <td align="center"><img src="assets/screenshots/sideMenu.png" width="180" alt="Side menu"><br><sub>Side menu</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/screenshots/dashboard.png" width="180" alt="Dashboard screen"><br><sub>Dashboard</sub></td>
+    <td align="center"><img src="assets/screenshots/statusStatisticks.png" width="180" alt="Status statistics screen"><br><sub>Status statistics</sub></td>
+    <td align="center"><img src="assets/screenshots/orders.png" width="180" alt="Orders screen"><br><sub>My orders</sub></td>
+    <td align="center"><img src="assets/screenshots/allOrders.png" width="180" alt="All orders screen"><br><sub>All orders</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/screenshots/orderDetails.png" width="180" alt="Order details"><br><sub>Order details</sub></td>
+    <td align="center"><img src="assets/screenshots/orderHistory.png" width="180" alt="Order history"><br><sub>Order history</sub></td>
+    <td align="center"><img src="assets/screenshots/invoiceHistory.png" width="180" alt="Invoice history"><br><sub>Invoice history</sub></td>
+    <td align="center"><img src="assets/screenshots/remarks.png" width="180" alt="Remarks"><br><sub>Remarks</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/screenshots/trackOrder.png" width="180" alt="Track order"><br><sub>Track order</sub></td>
+  </tr>
+</table>
 
 ## What is covered and what is not
 
