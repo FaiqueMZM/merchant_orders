@@ -1,7 +1,7 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 
-/// A push message shown to the user.
+// A push message shown to the user.
 class PushNotification {
   const PushNotification({
     required this.title,
@@ -22,6 +22,8 @@ class NotificationService {
 
   final FirebaseMessaging _messaging;
 
+  bool _pendingOpen = false;
+
   Stream<PushNotification> get foregroundMessages =>
       FirebaseMessaging.onMessage.map(
         (message) => PushNotification(
@@ -30,6 +32,27 @@ class NotificationService {
           orderCode: message.data['orderCode'] as String?,
         ),
       );
+
+  Stream<void> get openedFromBackground =>
+      FirebaseMessaging.onMessageOpenedApp.map((_) {});
+
+  Future<bool> launchedFromNotification() async {
+    try {
+      return await _messaging.getInitialMessage() != null;
+    } catch (e) {
+      debugPrint('Push: could not read the launch notification: $e');
+      return false;
+    }
+  }
+
+  void holdOpen() => _pendingOpen = true;
+
+  bool takePendingOpen() {
+    // A notification tap that arrived before login; followed at the dashboard.
+    final pending = _pendingOpen;
+    _pendingOpen = false;
+    return pending;
+  }
 
   Future<void> enable() async {
     try {

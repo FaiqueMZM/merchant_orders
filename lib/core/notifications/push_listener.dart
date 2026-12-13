@@ -6,8 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'notification_service.dart';
 import 'push_banner.dart';
 
-/// Shows a [PushBanner] above whatever screen is open when a push arrives
-/// while the app is in the foreground.
+// Shows a [PushBanner] above whatever screen is open when a push arrives
+// while the app is in the foreground.
 class PushListener extends StatefulWidget {
   const PushListener({
     super.key,
@@ -16,10 +16,10 @@ class PushListener extends StatefulWidget {
     required this.child,
   });
 
-  /// Key of the app's root navigator; its overlay is what the banner floats in.
+  // Key of the app's root navigator; its overlay is what the banner floats in.
   final GlobalKey<NavigatorState> navigatorKey;
 
-  /// Called when the user taps the banner.
+  // Called when the user taps the banner.
   final VoidCallback onView;
 
   final Widget child;

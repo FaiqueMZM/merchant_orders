@@ -1,7 +1,7 @@
 import 'order_models.dart';
 import 'order_status.dart';
 
-/// Demo orders used by the fake repository and to fill an empty Firestore.
+// Demo orders used by the fake repository and to fill an empty Firestore.
 List<Order> buildSampleOrders() {
   const statuses = [
     OrderStatus.confirmed,

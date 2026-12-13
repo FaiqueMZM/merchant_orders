@@ -1,4 +1,4 @@
-/// Every status an order can have
+// Every status an order can have
 enum OrderStatus {
   draft('draft', 'Draft'),
   confirmed('confirmed', 'Confirmed'),

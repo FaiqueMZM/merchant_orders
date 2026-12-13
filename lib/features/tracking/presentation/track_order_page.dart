@@ -16,7 +16,7 @@ import '../data/tracking_progress.dart';
 const Color _pickupColor = Color(0xFF2E9E5B);
 const Color _destinationColor = Color(0xFFE53935);
 
-/// Shows where an order is on its way from the pickup point to the customer.
+// Shows where an order is on its way from the pickup point to the customer.
 class TrackOrderPage extends StatelessWidget {
   const TrackOrderPage({super.key, required this.orderCode});
 
@@ -178,7 +178,7 @@ class _TrackScreenState extends State<_TrackScreen> {
   }
 }
 
-/// The road, with the part already travelled in the brand colour.
+// The road, with the part already travelled in the brand colour.
 class _RouteLines extends StatelessWidget {
   const _RouteLines({required this.route, required this.progress});
 

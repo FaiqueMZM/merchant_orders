@@ -13,8 +13,7 @@ import 'remarks_tab.dart';
 
 enum OrderDetailsTab { details, history, invoices, remarks }
 
-/// The "View Order Details" popup. First page shows the order, merchant and
-/// customer details; the arrow at the bottom opens the three tabs.
+// The "View Order Details" popup. First page shows the order, merchant and customer details; the arrow at the bottom opens the three tabs.
 class OrderDetailsDialog extends StatefulWidget {
   const OrderDetailsDialog({
     super.key,

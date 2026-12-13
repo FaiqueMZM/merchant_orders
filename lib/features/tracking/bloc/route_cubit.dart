@@ -13,8 +13,7 @@ class RouteLoaded extends RouteState {
   final RouteInfo route;
 }
 
-/// Loads the route for one order as soon as it is created. There is no
-/// error state: the service falls back to a straight line instead.
+// Loads the route for one order as soon as it is created. There is no error state: the service falls back to a straight line instead.
 class RouteCubit extends Cubit<RouteState> {
   RouteCubit(this._service, {required this.from, required this.to})
     : super(RouteLoading()) {

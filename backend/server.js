@@ -25,6 +25,8 @@ const STATUS_LABELS = {
   cancelled: "Cancelled",
 };
 
+// Updates the status, adds a history entry, then pushes to the "orders" topic.
+// The app sees the change through its Firestore stream.
 app.patch("/orders/:code/status", async (req, res) => {
   const code = req.params.code;
   const status = (req.body || {}).status;

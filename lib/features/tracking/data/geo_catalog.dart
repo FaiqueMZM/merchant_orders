@@ -20,7 +20,7 @@ class GeoCatalog {
     'matara': LatLng(5.9549, 80.5550),
   };
 
-  /// Coordinates for [city], or [fallback] when the city isn't in the list.
+  // Coordinates for [city], or [fallback] when the city isn't in the list.
   static LatLng lookup(String city, {required LatLng fallback}) =>
       _cities[city.trim().toLowerCase()] ?? fallback;
 }

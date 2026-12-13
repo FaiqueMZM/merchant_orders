@@ -5,6 +5,7 @@ class OrdersException implements Exception {
   final String message;
 }
 
+// Source of orders. watchOrders() is a live stream, so screens update whenever an order changes in the database.
 abstract class OrdersRepository {
   Stream<List<Order>> watchOrders();
 

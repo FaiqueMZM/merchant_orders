@@ -55,6 +55,7 @@ class FirestoreOrdersRepository implements OrdersRepository {
           .update({
             'remarks': FieldValue.arrayUnion([OrderMapper.remarkToMap(remark)]),
           })
+          // Offline writes are queued and never complete, so stop waiting.
           .timeout(const Duration(seconds: 10));
     } on FirebaseException catch (e) {
       throw OrdersException(
@@ -69,7 +70,7 @@ class FirestoreOrdersRepository implements OrdersRepository {
     }
   }
 
-  /// Fills an empty database with the demo orders (first run only).
+  // Fills an empty database with the demo orders (first run only).
   Future<void> _seedIfEmpty() async {
     final existing = await _orders.limit(1).get();
     if (existing.docs.isNotEmpty) return;

@@ -2,9 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 
-/// Merchant logo. Defaults to the static PNG; the splash page passes the
-/// animated GIF instead. Falls back to a simple placeholder if the asset is
-/// missing, so the app never crashes over a missing image.
+// Merchant logo. Defaults to the static PNG; the splash page passes the animated GIF instead. Falls back to a simple placeholder if the asset is missing, so the app never crashes over a missing image.
 class AppLogo extends StatelessWidget {
   const AppLogo({
     super.key,

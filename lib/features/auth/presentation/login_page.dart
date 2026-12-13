@@ -156,13 +156,6 @@ class _LoginPageState extends State<LoginPage> {
                       style: TextStyle(color: AppColors.link, fontSize: 17),
                     ),
                   ),
-                  const SizedBox(height: 24),
-                  Image.asset(
-                    'assets/images/login_illustration.png',
-                    height: 220,
-                    // Don't crash if the illustration hasn't been added yet.
-                    errorBuilder: (_, _, _) => const SizedBox(height: 220),
-                  ),
                   const SizedBox(height: 16),
                 ],
               ),

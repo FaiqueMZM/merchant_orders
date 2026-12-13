@@ -20,6 +20,7 @@ class AuthRepository {
   static const _nameKey = 'merchant_name';
   static const _emailKey = 'merchant_email';
 
+  // Kept in memory for API calls; saved to storage only with "Remember me".
   String? token;
 
   Future<Merchant> login({

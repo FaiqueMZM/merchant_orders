@@ -3,9 +3,7 @@ import 'package:latlong2/latlong.dart';
 
 import 'route_info.dart';
 
-/// Gets a driving route between two points from the public OSRM service.
-/// If that fails for any reason, a straight line is used instead so the map
-/// still works.
+// Gets a driving route between two points from the public OSRM service. If that fails for any reason, a straight line is used instead so the mapstill works.
 class RouteService {
   RouteService({Dio? dio})
     : _dio =

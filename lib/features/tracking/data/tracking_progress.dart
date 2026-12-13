@@ -1,8 +1,9 @@
 import '../../orders/data/order_status.dart';
 
-/// Where an order is along its route, based on its status.
+// Where an order is along its route, based on its status.
+// There is no live rider location, so position is estimated from the status.
 extension OrderStatusTracking on OrderStatus {
-  /// 0 = still at the pickup point, 1 = at the customer.
+  // 0 = still at the pickup point, 1 = at the customer.
   double get routeProgress => switch (this) {
     OrderStatus.draft => 0.0,
     OrderStatus.confirmed => 0.0,

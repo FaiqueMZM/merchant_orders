@@ -81,7 +81,7 @@ class ExportCubit extends Cubit<ExportState> {
 
   static String _two(int n) => n.toString().padLeft(2, '0');
 
-  /// 20261212_1530
+  // 20261212_1530
   static String _stamp(DateTime d) =>
       '${d.year}${_two(d.month)}${_two(d.day)}_${_two(d.hour)}${_two(d.minute)}';
 }

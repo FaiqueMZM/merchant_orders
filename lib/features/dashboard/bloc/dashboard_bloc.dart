@@ -7,6 +7,7 @@ import '../data/dashboard_repository.dart';
 sealed class DashboardEvent {}
 
 class DashboardRequested extends DashboardEvent {
+  // silent: refresh without the loading spinner and keep old data on failure.
   DashboardRequested({this.silent = false});
   final bool silent;
 }

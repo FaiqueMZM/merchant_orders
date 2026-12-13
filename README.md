@@ -90,7 +90,7 @@ postman/               Postman collection for the mock server and the status API
 test/                  Unit tests
 ```
 
-Each feature keeps its data (models, repositories), its BLoCs, and its screens separate. Screens never call the network or Firestore directly. They send events to a BLoC, which talks to a repository. Repositories are abstract where it helps (`OrdersRepository`, `ExportStore`), so Firestore can be swapped for a fake in tests.
+Each feature keeps its data (models, repositories), its BLoCs, and its screens separate. Screens never call the network or Firestore directly. They send events to a BLoC, which talks to a repository. Repositories are abstract where it helps (`OrdersRepository`, `ExportStore`), so tests can replace Firestore with a mock.
 
 ## Getting started
 
@@ -213,7 +213,6 @@ The tests cover login and session handling, the dashboard and orders BLoCs, the 
 - **A Node API for push, not Cloud Functions.** Cloud Functions need a paid Firebase plan. A small Express app with the Firebase Admin SDK does the same job on the free plan, and it is the "specific API to update order status using Postman" that the brief mentions.
 - **OpenStreetMap instead of Google Maps.** The brief allows "a location API service like Google Maps". Google Maps needs a billing account and a private API key, which would stop anyone else from running the app. `flutter_map` with OSRM needs neither. If OSRM is unreachable, the map falls back to a straight line and says the route is approximate.
 - **Mock data stays out of the UI.** Everything the screens show goes through a repository, so replacing the mock server with a real API only changes the data layer.
-- **Typos in the design were fixed** ("Frogot password?" and "Powerd by").
 
 ## Challenges
 

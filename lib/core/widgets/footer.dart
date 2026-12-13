@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 
-/// "Powered by curfox.lk"
+// "Powered by curfox.lk"
 class PoweredByFooter extends StatelessWidget {
   const PoweredByFooter({super.key});
 

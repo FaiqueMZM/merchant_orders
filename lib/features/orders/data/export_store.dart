@@ -4,7 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import 'orders_repository.dart';
 
-/// Where exported Excel files are kept.
+// Where exported Excel files are kept.
 abstract class ExportStore {
   Future<void> save({
     required String fileName,
@@ -18,6 +18,7 @@ class FirestoreExportStore implements ExportStore {
   FirestoreExportStore({FirebaseFirestore? firestore})
     : _db = firestore ?? FirebaseFirestore.instance;
 
+  // A Firestore document is limited to 1 MiB, so stay safely below it.
   static const int _maxBytes = 900 * 1024;
 
   final FirebaseFirestore _db;

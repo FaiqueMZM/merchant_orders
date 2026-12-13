@@ -1,6 +1,6 @@
 import 'package:latlong2/latlong.dart';
 
-/// A driving route plus helpers for placing a rider along it.
+// A driving route plus helpers for placing a rider along it.
 class RouteInfo {
   RouteInfo({
     required this.points,
@@ -13,10 +13,10 @@ class RouteInfo {
   final double distanceMeters;
   final double durationSeconds;
 
-  /// true when this is just a straight line (road data wasn't available).
+  // true when this is just a straight line (road data wasn't available).
   final bool approximate;
 
-  /// Distance from the start to each point, in metres.
+  // Distance from the start to each point, in metres.
   final List<double> _cumulative;
 
   static List<double> _cumulativeLengths(List<LatLng> points) {
@@ -30,8 +30,8 @@ class RouteInfo {
     return lengths;
   }
 
-  /// Splits the route at [fraction] (0 = start, 1 = end) of its length.
-  /// Returns the part travelled so far and the point where the split falls.
+  // Splits the route at [fraction] (0 = start, 1 = end) of its length.
+  // Returns the part travelled so far and the point where the split falls.
   ({List<LatLng> travelled, LatLng position}) splitAt(double fraction) {
     final f = fraction.clamp(0.0, 1.0).toDouble();
     final total = _cumulative.last;

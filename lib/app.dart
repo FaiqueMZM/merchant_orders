@@ -32,7 +32,14 @@ final GoRouter _router = GoRouter(
   routes: [
     GoRoute(path: '/', builder: (_, _) => const SplashPage()),
     GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
-    GoRoute(path: '/dashboard', builder: (_, _) => const DashboardPage()),
+    GoRoute(
+      path: '/dashboard',
+      redirect: (context, _) =>
+          context.read<NotificationService>().takePendingOpen()
+          ? '/orders/all'
+          : null,
+      builder: (_, _) => const DashboardPage(),
+    ),
     GoRoute(
       path: '/status-statistics',
       builder: (_, _) => const StatusStatisticsPage(),
@@ -56,6 +63,15 @@ final GoRouter _router = GoRouter(
   ],
 );
 
+void _openOrders(BuildContext context) {
+  if (context.read<AuthBloc>().state is AuthAuthenticated) {
+    _router.go('/orders/all');
+  } else {
+    context.read<NotificationService>().holdOpen();
+  }
+}
+
+// Creates the repositories and BLoCs shared by the whole app, and reacts to login/logout (navigation and push subscription).
 class App extends StatelessWidget {
   const App({super.key});
 
@@ -113,14 +129,16 @@ class App extends StatelessWidget {
                   context.read<NotificationService>().enable(),
             ),
           ],
-          child: PushListener(
-            navigatorKey: _navigatorKey,
-            onView: () => _router.go('/orders/all'),
-            child: MaterialApp.router(
-              title: 'Merchant Orders',
-              debugShowCheckedModeBanner: false,
-              theme: AppTheme.light,
-              routerConfig: _router,
+          child: Builder(
+            builder: (context) => PushListener(
+              navigatorKey: _navigatorKey,
+              onView: () => _openOrders(context),
+              child: MaterialApp.router(
+                title: 'Merchant Orders',
+                debugShowCheckedModeBanner: false,
+                theme: AppTheme.light,
+                routerConfig: _router,
+              ),
             ),
           ),
         ),
