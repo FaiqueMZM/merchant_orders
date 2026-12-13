@@ -1,6 +1,7 @@
 import 'order_models.dart';
 import 'order_status.dart';
 
+/// Demo orders used by the fake repository and to fill an empty Firestore.
 List<Order> buildSampleOrders() {
   const statuses = [
     OrderStatus.confirmed,
@@ -21,6 +22,16 @@ List<Order> buildSampleOrders() {
   ];
 }
 
+const _destinations = [
+  'Colombo 01',
+  'Kandy',
+  'Galle',
+  'Negombo',
+  'Kurunegala',
+  'Gampaha',
+  'Matara',
+];
+
 Order _order(int i, OrderStatus status) {
   const names = [
     'Mr. John Deo',
@@ -29,6 +40,7 @@ Order _order(int i, OrderStatus status) {
     'Ms. Nimali Silva',
   ];
   final name = names[i % names.length];
+  final destination = _destinations[i % _destinations.length];
   final cod = 250.0 + (i % 5) * 150;
   final created = DateTime(2026, 12, 1 + i % 10, 9 + i % 8, (i * 7) % 60);
 
@@ -47,10 +59,10 @@ Order _order(int i, OrderStatus status) {
     ),
     customer: CustomerInfo(
       name: name,
-      address: 'Nugegoda',
+      address: destination,
       email: 'customer${i + 1}@gmail.com',
       phone: '0777678340',
-      destinationCity: 'Colombo 01',
+      destinationCity: destination,
       destinationWarehouse: 'Trans Express',
     ),
     history: _historyFor(status, cod),

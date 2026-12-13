@@ -21,6 +21,8 @@ import 'features/orders/data/firestore_orders_repository.dart';
 import 'features/orders/data/orders_repository.dart';
 import 'features/orders/presentation/order_list_page.dart';
 import 'features/orders/presentation/orders_page.dart';
+import 'features/tracking/data/route_service.dart';
+import 'features/tracking/presentation/track_order_page.dart';
 
 final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
 
@@ -46,6 +48,11 @@ final GoRouter _router = GoRouter(
         ),
       ],
     ),
+    GoRoute(
+      path: '/track/:code',
+      builder: (_, state) =>
+          TrackOrderPage(orderCode: state.pathParameters['code']!),
+    ),
   ],
 );
 
@@ -70,6 +77,7 @@ class App extends StatelessWidget {
           create: (_) => FirestoreOrdersRepository(),
         ),
         RepositoryProvider<ExportStore>(create: (_) => FirestoreExportStore()),
+        RepositoryProvider<RouteService>(create: (_) => RouteService()),
         RepositoryProvider<NotificationService>(
           create: (_) => NotificationService(),
         ),
@@ -90,7 +98,6 @@ class App extends StatelessWidget {
         ],
         child: MultiBlocListener(
           listeners: [
-            // Logging out from ANY screen: stop push and return to login.
             BlocListener<AuthBloc, AuthState>(
               listenWhen: (previous, current) =>
                   previous is AuthAuthenticated &&

@@ -14,7 +14,7 @@ import '../data/order_status.dart';
 import 'widgets/order_details_dialog.dart';
 import 'widgets/status_chip.dart';
 
-enum _OrderAction { details, remarks }
+enum _OrderAction { details, remarks, track }
 
 const String _xlsxMime =
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
@@ -247,13 +247,20 @@ class _OrderList extends StatelessWidget {
                       Icons.more_vert,
                       color: AppColors.textMuted,
                     ),
-                    onSelected: (action) => OrderDetailsDialog.show(
-                      context,
-                      order.code,
-                      initialTab: action == _OrderAction.remarks
-                          ? OrderDetailsTab.remarks
-                          : OrderDetailsTab.details,
-                    ),
+                    onSelected: (action) {
+                      switch (action) {
+                        case _OrderAction.track:
+                          context.push('/track/${order.code}');
+                        case _OrderAction.remarks:
+                          OrderDetailsDialog.show(
+                            context,
+                            order.code,
+                            initialTab: OrderDetailsTab.remarks,
+                          );
+                        case _OrderAction.details:
+                          OrderDetailsDialog.show(context, order.code);
+                      }
+                    },
                     itemBuilder: (_) => const [
                       PopupMenuItem(
                         value: _OrderAction.details,
@@ -262,6 +269,10 @@ class _OrderList extends StatelessWidget {
                       PopupMenuItem(
                         value: _OrderAction.remarks,
                         child: Text('Remarks'),
+                      ),
+                      PopupMenuItem(
+                        value: _OrderAction.track,
+                        child: Text('Track order'),
                       ),
                     ],
                   ),
