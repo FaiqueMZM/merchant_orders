@@ -5,20 +5,20 @@ A Flutter app for merchants to follow the shipping progress of their customer or
 Built for the Parallax Technologies Mobile App Developer selection test. Design reference: [Figma file](https://www.figma.com/design/geBwdFeOod9Z4zbS22Aqcf/Assignment-for-App-Candidate?node-id=0%3A1&t=wgN1m4Qj1rNI65tR-1).
 
 <!-- Screenshots -->
-![Splash Screen](splash.png)
-![login screen](login.png)
-![forget password](forgotPassword.png)
-![sideMenu](sideMenu.png)
-![dashboard screen](dashboard.png)
-![status statistics screen](statusStatisticks.png)
-![orders screen](orders.png)
-![all orders screen](allOrders.png)
-![order details](orderDetails.png)
-![order history](orderHistory.png)
-![invoice history](invoiceHistory.png)
-![remarks](remarks.png)
-![track order](trackOrder.png)
 
+![Splash Screen](assets/screenshots/splash.png)
+![login screen](assets/screenshots/login.png)
+![forget password](assets/screenshots/forgotPassword.png)
+![sideMenu](assets/screenshots/sideMenu.png)
+![dashboard screen](assets/screenshots/dashboard.png)
+![status statistics screen](assets/screenshots/statusStatisticks.png)
+![orders screen](assets/screenshots/orders.png)
+![all orders screen](assets/screenshots/allOrders.png)
+![order details](assets/screenshots/orderDetails.png)
+![order history](assets/screenshots/orderHistory.png)
+![invoice history](assets/screenshots/invoiceHistory.png)
+![remarks](assets/screenshots/remarks.png)
+![track order](assets/screenshots/trackOrder.png)
 
 ## What is covered and what is not
 
