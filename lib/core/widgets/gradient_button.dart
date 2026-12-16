@@ -14,12 +14,14 @@ class GradientButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final bool isLoading;
 
+  static const double _radius = 8;
+
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
         gradient: AppColors.primaryGradient,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(_radius),
         boxShadow: const [
           BoxShadow(
             color: Color(0x336C5CE7),
@@ -31,7 +33,7 @@ class GradientButton extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(_radius),
           // Ignore taps while loading so we never submit twice.
           onTap: isLoading ? null : onPressed,
           child: SizedBox(
