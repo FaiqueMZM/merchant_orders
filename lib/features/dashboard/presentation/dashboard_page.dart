@@ -114,6 +114,7 @@ class _DashboardContent extends StatelessWidget {
       children: [
         _SectionCard(
           title: 'Orders Statistics',
+          borderRadius: 8,
           child: Row(
             children: [
               Expanded(
@@ -139,6 +140,7 @@ class _DashboardContent extends StatelessWidget {
         const SizedBox(height: 16),
         _SectionCard(
           title: 'Finance Statistics',
+          borderRadius: 8,
           child: Column(
             children: [
               Row(
@@ -190,6 +192,9 @@ class _DashboardContent extends StatelessWidget {
         const SizedBox(height: 16),
         Card(
           clipBehavior: Clip.antiAlias,
+          shape: RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(16),
+  ),
           child: InkWell(
             onTap: () => context.push('/status-statistics'),
             child: const Padding(
@@ -226,21 +231,32 @@ class _DashboardContent extends StatelessWidget {
 }
 
 class _SectionCard extends StatelessWidget {
-  const _SectionCard({required this.title, required this.child});
+  const _SectionCard({
+    required this.title,
+    required this.child,
+    this.borderRadius = 16,
+  });
 
   final String title;
   final Widget child;
+  final double borderRadius;
 
   @override
   Widget build(BuildContext context) {
     return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(borderRadius),
+      ),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
         child: Column(
           children: [
             Text(
               title,
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+              style: const TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w600,
+              ),
             ),
             const SizedBox(height: 20),
             child,
