@@ -87,6 +87,9 @@ class _StatusTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(16),
+  ),
       child: InkWell(
         onTap: onTap,
         child: Padding(
